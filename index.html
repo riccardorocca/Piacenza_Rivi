@@ -192,9 +192,11 @@
     button1.className = 'active';
     button1.onclick = function () {
       if (button1.className === 'active') {
+        map.setLayoutProperty('Rivi esplorati', 'visibility', 'none');
         map.setLayoutProperty('Rivi', 'visibility', 'none');
         button1.className = 'inactive';
       } else {
+        map.setLayoutProperty('Rivi esplorati', 'visibility', 'visible');
         map.setLayoutProperty('Rivi', 'visibility', 'visible');
         button1.className = 'active';
       }
