@@ -186,7 +186,7 @@
         'data': {
           'type': 'FeatureCollection',
           'features': [
-            {'type':'Feature','geometry':{'type':'Point','coordinates':[9.700961,45.058320]},'properties':{'icon':'camera','title':"Porta Fodesta<br>colatore Fodesta"}},
+            {'type':'Feature','geometry':{'type':'Point','coordinates':[9.700961,45.058320]},'properties':{'icon':'camera','url':'https://riccardorocca.github.io/Piacenza_Rivi/foto/RivoGosa.jpg','title':"Porta Fodesta<br>colatore Fodesta"}},
           ]
         }
       });
@@ -204,6 +204,7 @@
 
       map.on('click', 'Cameras', function (e) {
           var coordinates = e.features[0].geometry.coordinates.slice();
+          var url = e.features[0].properties.url;
           var title = e.features[0].properties.title;
 
           // Ensure that if the map is zoomed out such that multiple
@@ -213,9 +214,12 @@
           coordinates[0] += e.lngLat.lng > coordinates[0] ? 360 : -360;
         }
 
+        if (url === "") {HTMLtext = '<p style="text-align:center">' + title + '</p>'}
+        else {HTMLtext = '<a href="' + url + '" target="_blank"> <p style="text-align:center">' + title + '</p> </a>'};
+
         new mapboxgl.Popup({closeButton: false})
         .setLngLat(coordinates)
-        .setHTML(title)
+        .setHTML(HTMLtext)
         .addTo(map);
       });
 
