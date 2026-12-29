@@ -71,6 +71,7 @@
   <button id="HtmlButton0">MAPPE</button>
   <button id="HtmlButton1">Rivi</button>
   <button id="HtmlButton4">Tombini</button>
+  <button id="HtmlButton5">Foto</button>
   <button id="HtmlButton2">Piacenza 1862</button>
   <button id="HtmlButton3">Vista Satellitare</button>
 </div>
@@ -82,6 +83,7 @@
   var button2 = document.getElementById( 'HtmlButton2' );
   var button3 = document.getElementById( 'HtmlButton3' );
   var button4 = document.getElementById( 'HtmlButton4' );
+  var button5 = document.getElementById( 'HtmlButton5' );
 
   HideMaps();
 
@@ -181,55 +183,40 @@
       //---- Foto ---------------------------------------------------------------------------------
       map.loadImage('https://riccardorocca.github.io/Piacenza_Rivi/camera.png', function (error, image) {if (error) throw error; map.addImage('camera', image)});
 
-      map.addSource('Cameras', {
+      map.addSource('Foto', {
         'type': 'geojson',
         'data': {
           'type': 'FeatureCollection',
           'features': [
-            {'type':'Feature','geometry':{'type':'Point','coordinates':[9.700961,45.058320]},'properties':{'icon':'camera','url':'https://riccardorocca.github.io/Piacenza_Rivi/foto/RivoGosa.jpg','title':"Porta Fodesta<br>colatore Fodesta"}},
+            {'type':'Feature','geometry':{'type':'Point','coordinates':[9.701019,45.057280]},'properties':{'icon':'camera','url':'https://riccardorocca.github.io/Piacenza_Rivi/foto/PortaFodesta.jpg','title':"Porta Fodesta"}},
+            {'type':'Feature','geometry':{'type':'Point','coordinates':[9.685596,45.054000]},'properties':{'icon':'camera','url':'https://riccardorocca.github.io/Piacenza_Rivi/foto/RivoZecca.jpg','title':"Rivo Zecca"}},
+            {'type':'Feature','geometry':{'type':'Point','coordinates':[9.689085,45.051699]},'properties':{'icon':'camera','url':'https://riccardorocca.github.io/Piacenza_Rivi/foto/RivoGosa.jpg','title':"Rivo Gosa"}},
           ]
         }
       });
 
       map.addLayer({
-        'id': 'Cameras',
+        'id': 'Foto',
         'type': 'symbol',
-        'source': 'Cameras',
+        'source': 'Foto',
         'layout': {
             'icon-image': ['get','icon'],
             'icon-allow-overlap': true
         }
       });
-      //map.setLayoutProperty('Tombini', 'visibility', 'none');
 
-      map.on('click', 'Cameras', function (e) {
-          var coordinates = e.features[0].geometry.coordinates.slice();
-          var url = e.features[0].properties.url;
-          var title = e.features[0].properties.title;
-
-          // Ensure that if the map is zoomed out such that multiple
-          // copies of the feature are visible, the popup appears
-          // over the copy being pointed to.
-          while (Math.abs(e.lngLat.lng - coordinates[0]) > 180) {
-          coordinates[0] += e.lngLat.lng > coordinates[0] ? 360 : -360;
-        }
-
-        if (url === "") {HTMLtext = '<p style="text-align:center">' + title + '</p>'}
-        else {HTMLtext = '<a href="' + url + '" target="_blank"> <p style="text-align:center">' + title + '</p> </a>'};
-
-        new mapboxgl.Popup({closeButton: false})
-        .setLngLat(coordinates)
-        .setHTML(HTMLtext)
-        .addTo(map);
+      map.on('click', 'Foto', function (e) {
+        var url = e.features[0].properties.url;
+        window.open(url);
       });
 
       // Change the cursor to a pointer when the mouse is over the places layer.
-      map.on('mouseenter', 'Cameras', function () {
+      map.on('mouseenter', 'Foto', function () {
         map.getCanvas().style.cursor = 'pointer';
       });
 
       // Change it back to a pointer when it leaves.
-      map.on('mouseleave', 'Cameras', function () {
+      map.on('mouseleave', 'Foto', function () {
         map.getCanvas().style.cursor = '';
       });
 
@@ -269,6 +256,18 @@
       }
     };
 
+    //Foto
+    button5.className = 'active';
+    button5.onclick = function () {
+      if (button5.className === 'active') {
+        map.setLayoutProperty('Foto', 'visibility', 'none');
+        button5.className = 'inactive';
+      } else {
+        map.setLayoutProperty('Foto', 'visibility', 'visible');
+        button5.className = 'active';
+      }
+    };
+
     //Piacenza 1862
     button2.className = 'active';
     button2.onclick = function () {
@@ -303,6 +302,7 @@
       button2.style.display = "block";
       button3.style.display = "block";
       button4.style.display = "block";
+      button5.style.display = "block";
       return;
     }
 
@@ -312,6 +312,7 @@
       button2.style.display = "none";
       button3.style.display = "none";
       button4.style.display = "none";
+      button5.style.display = "none";
       return;
     }
 
